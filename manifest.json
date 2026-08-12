@@ -1,0 +1,20 @@
+{
+    "name": "00Bet",
+    "description": "Bloqueador de sites de aposta",
+    "version": "1.0",
+    "permissions": [
+        "declarativeNetRequest"
+    ],
+    "manifest_version": 3,
+    "action": {
+        "default_popup": "popup.html",
+        "default_icon": ""
+    },
+    "declarative_net_request": {
+        "rule_resources": [{
+            "id": "ruleset_1",
+            "enabled": true,
+            "path": "rules.json"
+        }]
+    }
+}
