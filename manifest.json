@@ -3,7 +3,8 @@
     "description": "Bloqueador de sites de aposta",
     "version": "1.0",
     "permissions": [
-        "declarativeNetRequest"
+        "declarativeNetRequest",
+        "storage"
     ],
     "manifest_version": 3,
     "action": {
