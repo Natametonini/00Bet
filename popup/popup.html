@@ -1,7 +1,69 @@
-<html>
-    <body>
-        <h1>Agaragã</h1>
-        <script src="popup.js"></script>
-        <script src="../temp.js"></script>
-    </body>
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>00Bet</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="panel">
+      <header class="header">
+        <div class="brand-mark" aria-hidden="true">00</div>
+        <div>
+          <h1>00Bet</h1>
+          <p>Seu foco, protegido.</p>
+        </div>
+      </header>
+
+      <section class="status-card" aria-label="Status do bloqueador">
+        <div>
+          <strong>Bloqueador</strong>
+          <span id="statusText">Carregando...</span>
+        </div>
+        <label class="switch" aria-label="Ativar ou desativar o bloqueador">
+          <input id="enabledToggle" type="checkbox">
+          <span class="slider"></span>
+        </label>
+      </section>
+
+      <section class="counter-card" aria-live="polite">
+        <span class="counter-icon" aria-hidden="true">✓</span>
+        <div>
+          <strong id="totalCount">0</strong>
+          <span>tentativas de acesso bloqueadas</span>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <div>
+            <h2>Seus sites</h2>
+            <p>Adicione um domínio para bloquear.</p>
+          </div>
+        </div>
+        <form id="siteForm" class="site-form">
+          <label class="visually-hidden" for="siteInput">Domínio do site</label>
+          <input id="siteInput" type="text" placeholder="ex.: exemplo.com" autocomplete="url" required>
+          <button type="submit">Adicionar</button>
+        </form>
+        <p id="formMessage" class="message" role="status"></p>
+        <ul id="customSites" class="site-list"></ul>
+        <p id="emptyMessage" class="empty-message">Nenhum site personalizado ainda.</p>
+      </section>
+
+      <details class="section fixed-sites">
+        <summary>
+          <span>Lista fixa</span>
+          <span class="fixed-count">12 sites</span>
+        </summary>
+        <p>Sites de apostas já bloqueados pela extensão.</p>
+        <ul id="fixedSites" class="site-list"></ul>
+      </details>
+
+      <footer>Os sites e contadores ficam salvos neste navegador.</footer>
+    </main>
+    <script src="../fixed-sites.js"></script>
+    <script src="popup.js"></script>
+  </body>
 </html>

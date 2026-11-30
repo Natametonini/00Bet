@@ -1,30 +1,30 @@
-=======
-# 🎰 00Bet - Versão 1.0
+# 00Bet
 
-## 📄 Descrição
-Este é um projeto para a matéria de Projeto Integrado de Sistemas de Informação para Negócios da faculdade UNICEPLAC. 
-Se trata de uma extensão para navegadores, cujo objetivo é bloquear sites de aposta, baseando-se em uma lista predefinida. 
+Extensão Manifest V3 para bloquear sites de apostas. A lista fixa é distribuída
+com a extensão; os domínios personalizados, a opção de ativação e os contadores
+ficam salvos localmente com `chrome.storage.local`.
 
-## 💻 Tecnologias
-![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E)
+## Recursos
 
-## 📋 Lista a fazer
-- [x] Implementar funcionalidade de bloqueio
-- [ ] Lista dinâmica
-- [ ] Página pop-up
-  
-## 🧱 Estrutura do Projeto
-```
-extension-00bet/
-├── icons/                 # Icones de tamanhos 16,32,64 e 128 para a extensão
-├── popup/            
-│   ├── popup.js           # Códigos JS para a página da extensão
-│   ├── popup.css          # Stylesheet global
-│   └── popup.html         # Página HTML da extensão
-├── manifest.json          # Documento principal extensão
-├── rules.json             # Documento contendo a lista principal de sites que serão bloqueados
-└── README.md              # Overview do Projeto (Este arquivo)
-```
->>>>>>> 75d80d42e832d495f57db21a5790bfd062fbf960
+- Ativar ou desativar todos os bloqueios pelo popup.
+- Bloqueio de sites da lista fixa e de domínios adicionados pelo usuário.
+- Remoção dos domínios personalizados pelo popup.
+- Contador total e por site de tentativas bloqueadas.
+- Página própria de aviso no lugar da página padrão do navegador.
+
+## Instalação para desenvolvimento
+
+1. Abra `chrome://extensions` no Google Chrome.
+2. Ative o **Modo do desenvolvedor**.
+3. Clique em **Carregar sem compactação** e selecione a pasta do projeto.
+4. Abra o popup pelo ícone da extensão para gerenciar os sites.
+
+Os contadores começam a ser registrados após instalar ou recarregar a extensão.
+Os dados não são enviados a um servidor.
+
+## Lista fixa
+
+`rules.json` contém as regras declarativas fixas. A lista compartilhada em
+`fixed-sites.js` é usada pelo service worker para contabilização e pelo popup
+para exibição. Mantenha `rules.json` e `fixed-sites.js` sincronizados ao alterar
+os sites fixos.
